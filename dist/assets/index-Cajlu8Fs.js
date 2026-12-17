@@ -519,9 +519,7 @@
         <span>${c(`队列还剩 ${A} 张`,`${A} left`)}</span>
       </div>
       <div class="review-card front" data-side="front">
-        <p class="review-front-word" data-headword>${b($.word)}</p>
-        <p class="review-front-hint">${c("想清楚意思后点击卡片或按空格","Think of the meaning, then click the card or press Space")}</p>
-      </div>`}function D($){const A=h.queue.length;return`<div class="review-progress">
+        <p class="review-front-word" data-headword>${b($.word)}</p>      </div>`}function D($){const A=h.queue.length;return`<div class="review-progress">
         <span>${jr($.state)} · ${c("下次","next")} ${Kt($.previews[0])}+</span>
         <span>${c(`队列还剩 ${A} 张`,`${A} left`)}</span>
       </div>
