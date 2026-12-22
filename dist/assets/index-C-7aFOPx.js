@@ -573,7 +573,7 @@
     <section class="section word-ai word-ai-retrieval" data-ai-retrieval-section hidden>
       <div class="word-ai-head">${Jn("主动提取","Active retrieval")}</div>
       <div class="word-ai-body" data-ai-retrieval-body></div>
-    </section>`,n.replaceWith(a);const o=a.querySelector("[data-ai-scene-title]"),l=a.querySelector("[data-ai-scene-body]"),h=a.querySelector("[data-ai-semantic-section]"),g=a.querySelector("[data-ai-semantic-body]"),d=a.querySelector("[data-ai-retrieval-section]"),f=a.querySelector("[data-ai-retrieval-body]"),v=a.querySelector("[data-ai-prompt-wrap]"),L=a.querySelector("[data-ai-prompt]"),S=a.querySelector("[data-ai-generate]"),k=a.querySelector("[data-ai-prompt-toggle]");let w=null,M=!1;function I(){return`<div class="ai-empty">
+    </section>`,n.replaceWith(a);const o=a.querySelector("[data-ai-scene-title]"),l=a.querySelector("[data-ai-scene-body]"),h=a.querySelector("[data-ai-semantic-section]"),g=a.querySelector("[data-ai-semantic-body]"),d=a.querySelector("[data-ai-retrieval-section]");e.querySelector("[data-word-ai-retrieval-slot]")?.replaceWith(d);const f=a.querySelector("[data-ai-retrieval-body]"),v=a.querySelector("[data-ai-prompt-wrap]"),L=a.querySelector("[data-ai-prompt]"),S=a.querySelector("[data-ai-generate]"),k=a.querySelector("[data-ai-prompt-toggle]");let w=null,M=!1;function I(){return`<div class="ai-empty">
       <p>${p(i(`还没有为 ${t.word} 生成场景、语义结构和主动提取练习。点击下面按钮，AI 会一次性生成生活场景例句、词源与熟词锚点、高频搭配、词族，以及提取题。`,`Nothing generated for "${t.word}" yet. One click produces real-life scenes, etymology, anchors, collocations, word family and a short retrieval quiz.`))}</p>
       <button type="button" class="ai-btn ai-btn-accent ai-btn-big" data-ai-generate>${O("spark")}<span>${i("一键生成","Generate")}</span></button>
     </div>`}function N(){S.hidden=M||!w,S.disabled=M,k.disabled=M,o.innerHTML=w?Jn("放进真实场景","Real-life scenes"):Jn("场景 · 语义结构 · 主动提取","Scene · Semantics · Retrieval");const C=w!==null&&(J()?w.lang!=="en":w.lang==="en"),q=!!w&&!M&&!C;if(h.hidden=!q,d.hidden=!q,M){l.innerHTML=`<p class="ai-loading"><span class="ai-spinner" aria-hidden="true"></span>${i("AI 正在生成场景、语义结构与提取题，约需十几秒…","Generating scenes, semantic notes and quiz — this takes a few seconds…")}</p>`,g.innerHTML="",f.innerHTML="";return}if(!w){l.innerHTML=I(),g.innerHTML="",f.innerHTML="";return}if(C){l.innerHTML=`<p class="ai-muted">${p(i("这份内容是在英文模式下生成的，点击「重新生成」获取中文版本。",'This material was generated in another language. Click "Regenerate" to create an English version.'))}</p>`,g.innerHTML="",f.innerHTML="";return}l.innerHTML=Pd(w.content),g.innerHTML=zd(w.content),f.innerHTML=jd(w.content,t.word)}async function D(){try{const C=await He(`/word-ai?word=${encodeURIComponent(t.word)}`);if(!a.isConnected)return;w=C.semantic??null,N()}catch(C){if(!a.isConnected)return;l.innerHTML=`<div class="ai-empty">
@@ -637,7 +637,7 @@
     <div data-note-list-wrap></div>`,n.replaceWith(a);const o=a.querySelector("[data-note-editor]"),l=a.querySelector("[data-note-input]"),h=a.querySelector("[data-note-save]"),g=a.querySelector("[data-note-hint]"),d=a.querySelector("[data-note-list-wrap]");let f=[],v=null,L=!0,S="";function k(){if(L){d.innerHTML=`<p class="ai-muted">${i("正在加载笔记…","Loading notes…")}</p>`;return}if(S){d.innerHTML=`<div class="ai-empty">
         <p class="ai-error">${p(S)}</p>
         <button type="button" class="ai-btn" data-note-retry>${i("重试","Retry")}</button>
-      </div>`;return}if(!f.length){d.innerHTML=`<p class="ai-muted">${p(i("还没有笔记。点击「记笔记」写下造句、联想或易错点，保存后会同步到本地单词库。",'No notes yet. Click "Add note" to write a sentence, memory hook or tricky point — it is saved to the local word database.'))}</p>`;return}const $=[...f].sort((C,q)=>(q.updatedAt||q.createdAt)-(C.updatedAt||C.createdAt));d.innerHTML=`<div class="note-list">${$.map(C=>`<article class="note-item" data-note-id="${p(C.id)}">
+      </div>`;return}if(!f.length){d.innerHTML="";return}const $=[...f].sort((C,q)=>(q.updatedAt||q.createdAt)-(C.updatedAt||C.createdAt));d.innerHTML=`<div class="note-list">${$.map(C=>`<article class="note-item" data-note-id="${p(C.id)}">
           <p class="note-text">${p(C.text)}</p>
           <footer class="note-foot">
             <span class="note-time">${p(Gd(C.updatedAt||C.createdAt))}${C.source==="retrieval"?` · ${i("提取测试","Retrieval")}`:""}</span>
@@ -722,6 +722,7 @@
         ${nh(f)}
         <div data-word-ai-slot></div>
         <div data-word-notes-slot></div>
+        <div data-word-ai-retrieval-slot></div>
         <div class="review-card-meta">
           <a href="#/w/${encodeURIComponent(f?.wordLc||m.word)}" data-open-word>${O("book")}${i("完整词条","Full entry")}</a>
           <span>${i(`已复习 ${m.reps} 次`,`reviewed ${m.reps}×`)}${m.lapses?` · ${i(`遗忘 ${m.lapses} 次`,`${m.lapses} lapses`)}`:""}</span>
@@ -972,6 +973,7 @@
       ${Ih(t)}
       <div data-word-ai-slot></div>
       <div data-word-notes-slot></div>
+      <div data-word-ai-retrieval-slot></div>
       ${Dh(t)}
       ${Oh(t)}
     </article>
